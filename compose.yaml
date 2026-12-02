@@ -1,0 +1,34 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    image: student-backend:latest
+    container_name: backend-app
+    environment:
+      MYSQL_HOST: ${MYSQL_HOST:?Add MYSQL_HOST to .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-datastore}
+      MYSQL_USERNAME: ${MYSQL_USERNAME:?Add MYSQL_USERNAME to .env}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Add MYSQL_PASSWORD to .env}
+      LOG_FILE_PATH: /tmp/datastore.log
+    ports:
+      - "127.0.0.1:81:8084"
+    networks:
+      - appnet
+    restart: unless-stopped
+  frontend:
+    build:
+      context: ./frontend
+    image: student-frontend:latest
+    container_name: frontend-app
+    environment:
+      API_URL: http://backend:8084
+    ports:
+      - "82:8501"
+    depends_on:
+      - backend
+    networks:
+      - appnet
+    restart: unless-stopped
+networks:
+  appnet:
+    driver: bridge

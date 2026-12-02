@@ -1,0 +1,7 @@
+target
+.git
+.history
+logs
+.env
+*.pem
+*.key
