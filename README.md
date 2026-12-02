@@ -8,16 +8,9 @@ Hands-on DevOps practice combining **Maven for Java builds**, **Docker multi-sta
 
 ## 1. Architecture
 
-```mermaid
-flowchart TB
-  U[Browser] -->|EC2 public IP:82| F[Streamlit frontend container\nport 8501]
-  subgraph E[AWS EC2 host: Docker]
-    F -->|Docker network: backend-app:8084| B[Spring Boot backend container\nport 8084]
-    B -. Java backend built with Maven .-> M[Multi-stage Docker build]
-  end
-  B -->|MySQL TCP 3306| DB[(Amazon RDS MySQL)]
-  S[GitHub application source] --> M
-```
+![Maven & Docker Multi-Stage Architecture](architecture.png.png)
+
+*Amazon RDS is a separate managed AWS service, not hosted inside the EC2 instance.*
 
 **Build flow:** Git source → Maven clean/package → Spring Boot JAR → multi-stage Docker image → Docker containers on EC2 → RDS MySQL. Docker's build stage *also* runs Maven to package the backend; the final runtime image contains the application and its Java runtime, not the Maven build tool.
 
